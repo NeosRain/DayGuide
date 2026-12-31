@@ -1,0 +1,25 @@
+# Device-specific plans, helper scripts, and exported calendars
+/private/
+/schedule.py
+/install_phone.py
+/exports/
+/app/src/main/assets/
+*.ics
+*.apk
+*.aab
+*.apks
+*.keystore
+*.jks
+*.pem
+.env
+.env.*
+local.properties
+keystore.properties
+.gradle/
+.venv/
+**/build/
+__pycache__/
+*.pyc
+.idea/
+*.iml
+.DS_Store

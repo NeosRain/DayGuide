@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application' version '9.4.1'
+}
+
+// Only an explicit, local build may load a private dated plan.
+def personal = providers.gradleProperty('localPlan').getOrElse('false').toBoolean()
+def planAssets = personal ? rootProject.file('private/assets') : file('src/weekly/assets')
+if (planAssets.list()?.toList() != ['plan.json']) {
+    throw new GradleException("Expected exactly one plan.json in " + planAssets)
+}
+
+if (personal) {
+    layout.buildDirectory.set(rootProject.layout.projectDirectory.dir("private/build/app"))
+}
+
+android {
+    namespace = 'top.newrain.dayguide'
+    compileSdk = 37
+    defaultConfig {
+        applicationId = personal ? 'top.newrain.dayguide' : 'top.newrain.dayguide.community'
+        minSdk = 33
+        targetSdk = 37
+        versionCode = 2
+        versionName = '1.1.0'
+    }
+    sourceSets {
+        main.assets.setSrcDirs([planAssets])
+    }
+    buildTypes {
+        release {
+            if (personal) {
+                // Keep the original local package upgradable with its existing key.
+                signingConfig = signingConfigs.debug
+            }
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}
